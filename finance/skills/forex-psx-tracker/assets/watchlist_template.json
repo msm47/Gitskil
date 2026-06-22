@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "USD/PKR",
+      "type": "fx",
+      "current": 281.5,
+      "previous_close": 279.8,
+      "thresholds": {
+        "above": 285.0,
+        "below": 278.0,
+        "max_daily_change_pct": 1.5
+      },
+      "watch_buffer_pct": 1.0
+    },
+    {
+      "id": "OGDC",
+      "type": "psx",
+      "current": 102.35,
+      "previous_close": 100.1,
+      "thresholds": {
+        "above": 110.0,
+        "below": 95.0,
+        "max_daily_change_pct": 5.0
+      },
+      "watch_buffer_pct": 1.0
+    }
+  ]
+}

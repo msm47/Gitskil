@@ -356,7 +356,7 @@
     {
       "name": "finance-skills",
       "source": "./finance",
-      "description": "3 finance skills: financial analyst (ratio analysis, DCF valuation, budgeting, forecasting), SaaS metrics coach (ARR, MRR, churn, CAC, LTV, NRR, Quick Ratio, projections), and business investment advisor. 7 Python automation tools.",
+      "description": "4 finance skills: financial analyst (ratio analysis, DCF valuation, budgeting, forecasting), SaaS metrics coach (ARR, MRR, churn, CAC, LTV, NRR, Quick Ratio, projections), business investment advisor, and forex-psx-tracker (FX rate + PSX equity quote analysis with threshold-based alerting for scheduled automation). 10 Python automation tools.",
       "version": "2.9.0",
       "author": {
         "name": "Alireza Rezvani"
@@ -373,7 +373,11 @@
         "mrr",
         "churn",
         "ltv",
-        "cac"
+        "cac",
+        "forex",
+        "fx",
+        "psx",
+        "pakistan-stock-exchange"
       ],
       "category": "finance"
     },

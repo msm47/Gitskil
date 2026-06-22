@@ -1,0 +1,31 @@
+{
+  "symbol": "OGDC",
+  "current_price": 102.35,
+  "previous_close": 100.1,
+  "volume": 1850000,
+  "avg_volume_30d": 900000,
+  "year_high": 115.0,
+  "year_low": 78.0,
+  "history": [
+    {
+      "date": "2026-06-15",
+      "close": 98.5
+    },
+    {
+      "date": "2026-06-16",
+      "close": 99.1
+    },
+    {
+      "date": "2026-06-17",
+      "close": 99.8
+    },
+    {
+      "date": "2026-06-18",
+      "close": 100.05
+    },
+    {
+      "date": "2026-06-19",
+      "close": 100.1
+    }
+  ]
+}

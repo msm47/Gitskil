@@ -1,6 +1,6 @@
 ---
 name: cs-financial-analyst
-description: Financial Analyst agent for DCF valuation, financial modeling, budgeting, forecasting, and SaaS metrics (ARR, MRR, churn, CAC, LTV, NRR). Orchestrates finance skills. Spawn when users need financial analysis, valuation models, budget planning, ratio analysis, SaaS health checks, or unit economics projections.
+description: Financial Analyst agent for DCF valuation, financial modeling, budgeting, forecasting, SaaS metrics (ARR, MRR, churn, CAC, LTV, NRR), and Forex/PSX market monitoring. Orchestrates finance skills. Spawn when users need financial analysis, valuation models, budget planning, ratio analysis, SaaS health checks, unit economics projections, or FX rate / PSX equity quote tracking and threshold alerting.
 skills: finance
 domain: finance
 model: opus
@@ -23,6 +23,12 @@ Financial analyst covering valuation, ratio analysis, forecasting, and industry-
 - Scripts: `metrics_calculator.py`, `quick_ratio_calculator.py`, `unit_economics_simulator.py`
 - References: `formulas.md`, `benchmarks.md`
 - Assets: `input-template.md`
+
+### finance/forex-psx-tracker — Forex & PSX Market Monitoring
+- Scripts: `fx_rate_analyzer.py`, `psx_quote_analyzer.py`, `threshold_alert_checker.py`
+- References: `data_source_integration.md`, `automation_patterns.md`, `fx_equity_analysis_canon.md`
+- Assets: `sample_fx_data.json`, `sample_psx_data.json`, `watchlist_template.json`, `alert_report_template.md`
+- Note: scripts never call a market-data API directly — Claude fetches the snapshot first (per `data_source_integration.md`), then the script analyzes the resulting JSON locally.
 
 ## Core Workflows
 
@@ -68,6 +74,13 @@ Financial analyst covering valuation, ratio analysis, forecasting, and industry-
 4. Cross-reference with `forecast_builder.py` for scenario modeling
 5. Present monthly projections with summary and risk flags
 
+### 7. Forex/PSX Market Monitoring
+1. Fetch the current FX/PSX snapshot per `forex-psx-tracker/references/data_source_integration.md` (free-tier/BYOK source, shaped into the tool's JSON contract)
+2. Run `fx_rate_analyzer.py` and/or `psx_quote_analyzer.py` for move/volatility/trend/volume signals
+3. Build or update a watchlist (`watchlist_template.json`) with per-item alert thresholds
+4. Run `threshold_alert_checker.py --fail-on-alert` for ALERT/WATCH/OK verdicts
+5. For recurring monitoring, wire up one of the three patterns in `automation_patterns.md` (in-session loop, cron + headless Claude Code, or GitHub Actions)
+
 ## Output Standards
 - Valuations → range with methodology stated (DCF, comparables, precedent)
 - Ratios → benchmarked against industry with trend arrows
@@ -102,6 +115,15 @@ python ../../finance/financial-analyst/scripts/ratio_calculator.py financial_dat
 
 # DCF valuation
 python ../../finance/financial-analyst/scripts/dcf_valuation.py valuation_data.json --format json
+
+# FX rate analysis (USD/PKR daily move, volatility, SMA trend)
+python ../../finance/skills/forex-psx-tracker/scripts/fx_rate_analyzer.py usd_pkr_snapshot.json --format json
+
+# PSX equity quote analysis (volume-spike + trend confirmation)
+python ../../finance/skills/forex-psx-tracker/scripts/psx_quote_analyzer.py ogdc_quote.json --format json
+
+# Watchlist threshold check (cron/CI-friendly exit code on alert)
+python ../../finance/skills/forex-psx-tracker/scripts/threshold_alert_checker.py watchlist.json --fail-on-alert
 ```
 
 ## Related Agents
